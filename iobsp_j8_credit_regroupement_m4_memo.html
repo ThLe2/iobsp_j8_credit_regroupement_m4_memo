@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le regroupement : ce qu'il est, ce qu'il n'est pas</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.enc.ex{background:#F1F8F3;border-left-color:#2F7A4F}.enc.ex .t{color:#2F7A4F}
+.enc p,.situ p{margin:6px 0}.situ .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--vert);margin-bottom:6px}
+p.src,.src{font-size:13px;color:var(--gris-moyen)}
+h3{font-family:Georgia,"Times New Roman",serif;font-size:17px;color:var(--prune-fonce);margin:26px 0 8px}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 8 <span>/</span> Connaissances du crédit et regroupement — Module 4</div><h1>Le regroupement : ce qu'il est, ce qu'il n'est pas</h1><p class="sous">Fiche mémo — Le mécanisme, les quatre finalités et la frontière avec le surendettement</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="J8_M4_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+
+<h2><span class="num">1 ·</span>Le mécanisme</h2>
+<div class="enc ex"><span class="t">EN UNE PHRASE</span><p>Un <b>nouveau prêt</b> est souscrit, qui sert à <b>rembourser par anticipation</b> plusieurs crédits en cours. Les contrats antérieurs <b>s'éteignent</b>. L'emprunteur se retrouve avec <b>un seul crédit, une seule mensualité, un seul interlocuteur</b>.</p></div>
+<h2><span class="num">2 ·</span>Les quatre finalités — et elles ne se valent pas</h2>
+<table><thead><tr><th>Finalité</th><th>Ce qu'elle recouvre</th><th>À dire au client</th></tr></thead><tbody>
+<tr><td><b>Baisser la mensualité</b></td><td>En <b>allongeant la durée</b>. La plus fréquente</td><td>Elle <b>coûte</b> : le coût total augmente</td></tr>
+<tr><td><b>Simplifier la gestion</b></td><td>Ramener plusieurs échéances à une seule</td><td>Un intérêt surtout pratique, qui a un coût</td></tr>
+<tr><td><b>Dégager une trésorerie</b></td><td>Un montant supplémentaire inclus dans l'opération</td><td>Vérifier qu'un crédit dédié ne serait pas plus simple</td></tr>
+<tr><td><b>Rétablir un équilibre</b></td><td>Une situation budgétaire dégradée à redresser</td><td>Seulement si le reste à vivre redevient viable</td></tr>
+</tbody></table>
+<h2><span class="num">3 ·</span>La frontière avec le surendettement</h2>
+<div class="enc al"><span class="t">CE QUE LE REGROUPEMENT N'EST PAS</span><p><b>CE N'EST PAS UNE PROCÉDURE DE SURENDETTEMENT.</b> Impayés constitués, mise en demeure, reste à vivre négatif : la situation est <b>irrémédiablement compromise</b>. On n'y regroupe pas — on <b>oriente</b> vers les dispositifs compétents (journée 4). Regrouper dans ce cas <b>retarde l'échéance en augmentant le coût</b>.</p></div>
+<div class="tri"><div><div class="h">Foyer sain</div>Simplifier, si le client l'accepte en connaissant le coût</div><div><div class="h">Foyer tendu</div>Baisser la mensualité : le cas type, s'il n'y a pas d'impayés</div><div><div class="h">Situation compromise</div><b>Orienter</b>, et le dire clairement</div></div>
+<h2><span class="num">4 ·</span>Le public et l'histoire</h2>
+<p><b>Le public :</b> des emprunteurs dont l'endettement s'est dégradé, souvent par <b>accumulation de crédits à la consommation</b>, parfois après un <b>accident de la vie</b> (perte d'emploi, séparation, maladie). <b>La méthode :</b> qualifier tôt et honnêtement — un client dont le dossier n'aboutira pas doit l'apprendre <b>au premier entretien</b>.</p>
+<p><b>L'histoire :</b> jusqu'à la <b>loi Lagarde du 1er juillet 2010</b>, aucune réglementation spécifique. Deux décrets ont suivi : en 2010 sur le régime des opérations mixtes, en 2012 sur l'information de l'emprunteur. Le cadre actuel figure aux art. L. 314-10 à L. 314-14 du code de la consommation (module 5).</p>
+<div class="enc"><span class="t">AUJOURD'HUI LE QUOI, EN JOURNÉE 10 LE COMMENT</span><p>La journée 10 traitera l'entretien, la bonne information du candidat, la balance bancaire, la situation contractuelle du foyer et les études de cas.</p></div>
+<p class="src"><b>Sources vérifiées le 15 décembre 2026.</b> Loi n° 2010-737 du 1er juillet 2010 ; décrets n° 2010-1004 du 30 août 2010 et n° 2012-609 du 30 avril 2012 ; code de la consommation, art. L. 314-10 à L. 314-14 et livre VII (surendettement, journée 4). <i>Exemples et montants de démonstration fictifs.</i></p>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
